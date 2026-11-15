@@ -22,7 +22,7 @@ static const char scancode_to_ascii[] = {
     0,   '*', 0,  ' '                                              // 0x36 - 0x39
 };
 
-void keyboard_loop() { // TODO declutter this into seperate funcs
+void keyboard_loop() { // TODO declutter this into separate funcs
     while (1) {
         if (inb(0x64) & 1) {
             uint8_t scancode = inb(0x60);
