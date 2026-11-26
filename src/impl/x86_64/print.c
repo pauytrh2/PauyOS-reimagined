@@ -22,8 +22,17 @@ void clear_row(size_t row) {
     };
 
     for (size_t col = 0; col < NUM_COLS; col++) {
-        buffer[col + NUM_COLS * row] = empty;
+        clear_character(col + NUM_COLS * row);
     }
+}
+
+void clear_character(int location) {
+    struct Char empty = (struct Char) {
+            .character =  ' ',
+            .color =  color,
+    };
+
+    buffer[location] = empty;
 }
 
 void clear_screen() {
@@ -55,6 +64,10 @@ void print_newline() {
 void print_char(char character) {
     if (character == '\n') {
         print_newline();
+        return;
+    } else if (character == '\b') {
+        clear_character((col - 1) + NUM_COLS * row);
+        col -= 1;
         return;
     }
 
