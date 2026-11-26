@@ -29,3 +29,4 @@ void clear_character(int location);
 void print_char(char character);
 void print_str(const char* string);
 void print_set_color(uint8_t foreground, uint8_t background);
+int get_cords(int x, int y);

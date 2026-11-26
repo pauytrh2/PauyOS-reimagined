@@ -22,7 +22,7 @@ void clear_row(size_t row) {
     };
 
     for (size_t col = 0; col < NUM_COLS; col++) {
-        clear_character(col + NUM_COLS * row);
+        clear_character(get_cords(row, col));
     }
 }
 
@@ -53,8 +53,8 @@ void print_newline() {
 
     for (size_t row = 1; row < NUM_ROWS; row++) {
         for (size_t col = 0; col < NUM_COLS; col++) {
-            struct Char character = buffer[col + NUM_COLS * row];
-            buffer[col + NUM_COLS * (row - 1)] = character;
+            struct Char character = buffer[get_cords(row, col)];
+            buffer[get_cords(row - 1, col)] = character;
         }
     }
 
@@ -66,7 +66,7 @@ void print_char(char character) {
         print_newline();
         return;
     } else if (character == '\b') {
-        clear_character((col - 1) + NUM_COLS * row);
+        clear_character(get_cords(row, col - 1));
         col -= 1;
         return;
     }
@@ -97,4 +97,8 @@ void print_str(const char* str) {
 
 void print_set_color(uint8_t foreground, uint8_t background) {
     color = foreground + (background << 4);
+}
+
+int get_cords(int x, int y) {
+    return y + NUM_COLS * x;
 }
