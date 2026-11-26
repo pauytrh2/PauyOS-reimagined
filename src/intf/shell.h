@@ -1,5 +1,7 @@
 // shell.h
 
+#pragma once
+
 extern const char *PROMPT;
 
 void process_command();
