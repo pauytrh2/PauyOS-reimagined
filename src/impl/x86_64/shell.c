@@ -17,7 +17,7 @@ void process_command(const char* input) {
         print_str("help - Show this message\n");
         print_str("clear - Clear the screen\n");
         print_str("de - Start the desktop environment\n");
-        print_str("exit - Exit the kernel shell\n")
+        print_str("exit - Exit the kernel shell\n");
     } else if (strcmp(input, "clear") == 0) {
         clear_screen();
     } else if (strcmp(input, "de") == 0) {
