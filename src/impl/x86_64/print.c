@@ -16,6 +16,15 @@ size_t col = 0;
 size_t row = 0;
 uint8_t color = PRINT_COLOR_WHITE | PRINT_COLOR_BLACK << 4;
 
+void clear_character(int location) {
+    struct Char empty = (struct Char) {
+            .character =  ' ',
+            .color =  color,
+    };
+
+    buffer[location] = empty;
+}
+
 void clear_row(size_t row) {
     struct Char empty = (struct Char) {
         .character =  ' ',
@@ -25,15 +34,6 @@ void clear_row(size_t row) {
     for (size_t col = 0; col < NUM_COLS; col++) {
         clear_character(get_cords(row, col));
     }
-}
-
-void clear_character(int location) {
-    struct Char empty = (struct Char) {
-            .character =  ' ',
-            .color =  color,
-    };
-
-    buffer[location] = empty;
 }
 
 void clear_screen() {
