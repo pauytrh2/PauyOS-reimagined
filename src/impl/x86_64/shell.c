@@ -16,7 +16,7 @@ void process_command(const char* input) {
         print_str("help - Show this message\n");
         print_str("clear - Clear the screen\n");
     } else if (strcmp(input, "clear") == 0) {
-        print_clear();
+        clear_screen();
     } else if (strcmp(input, "") == 0) {
         // do nothing
     } else {

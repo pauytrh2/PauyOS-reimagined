@@ -26,10 +26,12 @@ void clear_row(size_t row) {
     }
 }
 
-void print_clear() {
+void clear_screen() {
     for (size_t i = 0; i < NUM_ROWS; i++) {
         clear_row(i);
     }
+
+    col, row = 0;
 }
 
 void print_newline() {

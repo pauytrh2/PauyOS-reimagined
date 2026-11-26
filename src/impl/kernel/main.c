@@ -6,7 +6,7 @@
 
 void kernel_main() {
     disable_cursor();
-    print_clear();
+    clear_screen();
     print_set_color(PRINT_COLOR_LIGHT_BLUE, PRINT_COLOR_BLACK);
     print_str("Welcome to PauyOS Reimagined!\n");
     print_set_color(PRINT_COLOR_RED, PRINT_COLOR_BLACK);
