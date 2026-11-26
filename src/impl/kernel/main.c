@@ -14,7 +14,9 @@ void kernel_main() {
 
     // keyboard module test
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
-    print_str(PROMPT);
+    print_prompt_command();
 
-    keyboard_loop();
+    while (1) {
+        process_keyboard();
+    }
 }

@@ -83,9 +83,9 @@ void print_char(char character) {
     col++;
 }
 
-void print_str(const char* str) {
+void print_str(const char* string) {
     for (size_t i = 0; 1; i++) {
-        char character = (uint8_t) str[i];
+        char character = (uint8_t) string[i];
 
         if (character == '\0') {
             return;

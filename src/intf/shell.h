@@ -2,8 +2,6 @@
 
 #pragma once
 
-extern const char *PROMPT;
-
-void process_command();
+void process_command(const char* input);
 void print_prompt_command();
 void clear_screen();

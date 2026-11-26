@@ -15,42 +15,54 @@ void disable_cursor() {
 }
 
 static const char scancode_to_ascii[] = {
-    0,  27, '1','2','3','4','5','6','7','8','9','0','-','=', '\b', // 0x00 - 0x0E
-    '\t','q','w','e','r','t','y','u','i','o','p','[',']','\n',     // 0x0F - 0x1C
-    0,   'a','s','d','f','g','h','j','k','l',';','\'','`',         // 0x1D - 0x29
-    0,  '\\','z','x','c','v','b','n','m',',','.','/',              // 0x2A - 0x35
-    0,   '*', 0,  ' '                                              // 0x36 - 0x39
+        0,  27, '1','2','3','4','5','6','7','8','9','0','-','=', '\b', // 0x00 - 0x0E
+        '\t','q','w','e','r','t','y','u','i','o','p','[',']','\n',     // 0x0F - 0x1C
+        0,   'a','s','d','f','g','h','j','k','l',';','\'','`',         // 0x1D - 0x29
+        0,  '\\','z','x','c','v','b','n','m',',','.','/',              // 0x2A - 0x35
+        0,   '*', 0,  ' '                                              // 0x36 - 0x39
 };
 
-void keyboard_loop() { // TODO declutter this into separate funcs
-    while (1) {
-        if (inb(0x64) & 1) {
-            uint8_t scancode = inb(0x60);
+void process_keyboard() {
+    if (!(inb(0x64) & 1)) {
+        return;
+    }
 
-            if (scancode < sizeof(scancode_to_ascii)) {
-                char c = scancode_to_ascii[scancode];
-                if (c) {
-                    if (c == '\b') {
-                        if (input_index > 0) {
-                            input_index--;
-                            input_buffer[input_index] = '\0';
-                             print_str("\b");
-                        }
-                    } else if (c == '\n') {
-                        input_buffer[input_index] = '\0';
-                        print_str("\n");
-                        process_command(input_buffer);
-                        input_index = 0;
-                        print_prompt_command();
-                    } else {
-                        if (input_index < INPUT_BUFFER_SIZE - 1) {
-                            input_buffer[input_index++] = c;
-                            char str[2] = {c, '\0'};
-                            print_str(str);
-                        }
-                    }
-                }
-            }
+    uint8_t scancode = inb(0x60);
+
+    char c = get_character(scancode);
+    if (!c) {
+        return;
+    }
+
+    process_character(c);
+}
+
+char get_character(uint8_t scancode) {
+    if (scancode > sizeof scancode_to_ascii) {
+        return 0;
+    }
+
+    return scancode_to_ascii[scancode];
+}
+
+void process_character(char c) {
+    if (c == '\b') {
+        if (input_index > 0) {
+            input_index--;
+            input_buffer[input_index] = '\0';
+            print_str("\b");
+        }
+    } else if (c == '\n') {
+        input_buffer[input_index] = '\0';
+        print_str("\n");
+        process_command(input_buffer);
+        input_index = 0;
+        print_prompt_command();
+    } else {
+        if (input_index < INPUT_BUFFER_SIZE - 1) {
+            input_buffer[input_index++] = c;
+            char str[2] = {c, '\0'};
+            print_str(str);
         }
     }
 }

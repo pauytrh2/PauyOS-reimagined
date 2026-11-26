@@ -3,6 +3,7 @@
 #include "shell.h"
 #include "print.h"
 #include "utils.h"
+#include "desktop.h"
 
 const char *PROMPT = "> ";
 
@@ -15,8 +16,11 @@ void process_command(const char* input) {
         print_str("Available commands:\n");
         print_str("help - Show this message\n");
         print_str("clear - Clear the screen\n");
+        print_str("de - Start the desktop environment\n");
     } else if (strcmp(input, "clear") == 0) {
         clear_screen();
+    } else if (strcmp(input, "de") == 0) {
+        init_desktop();
     } else if (strcmp(input, "") == 0) {
         // do nothing
     } else {
