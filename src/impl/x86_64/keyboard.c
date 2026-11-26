@@ -34,7 +34,7 @@ void keyboard_loop() { // TODO declutter this into separate funcs
                         if (input_index > 0) {
                             input_index--;
                             input_buffer[input_index] = '\0';
-                             print_str("\b");  // ! broken and prints out weird ascii shit instead of earsing previous char
+                             print_str("\b");
                         }
                     } else if (c == '\n') {
                         input_buffer[input_index] = '\0';
