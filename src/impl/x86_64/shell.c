@@ -8,7 +8,9 @@
 const char *PROMPT = "> ";
 
 void print_prompt_command() {
+    print_set_color(PRINT_COLOR_LIGHT_GREEN, PRINT_COLOR_BLACK);
     print_str(PROMPT);
+    print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
 }
 
 void process_command(const char* input) {
