@@ -16,6 +16,10 @@ size_t col = 0;
 size_t row = 0;
 uint8_t color = PRINT_COLOR_WHITE | PRINT_COLOR_BLACK << 4;
 
+int get_cords(int x, int y) {
+    return y + NUM_COLS * x;
+}
+
 void clear_character(int location) {
     struct Char empty = (struct Char) {
             .character =  ' ',
@@ -98,8 +102,4 @@ void print_str(const char* string) {
 
 void print_set_color(uint8_t foreground, uint8_t background) {
     color = foreground + (background << 4);
-}
-
-int get_cords(int x, int y) {
-    return y + NUM_COLS * x;
 }
