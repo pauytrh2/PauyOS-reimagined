@@ -11,10 +11,11 @@ docker build buildenv -t pauyos-buildenv
 ```
 
 ## Usage
-to run the operating system:
+To run the operating system:
 ```bash
 docker run --rm -it -v "$(pwd)":/root/env pauyos-buildenv;qemu-system-x86_64 -drive format=raw,file=dist/x86_64/kernel.iso
 ```
+And now in the docker container:
 ```bash
 make build-x86_64;exit
 ```
