@@ -22,7 +22,7 @@ static const char scancode_to_ascii[] = {
         0,   '*', 0,  ' '                                              // 0x36 - 0x39
 };
 
-void process_keyboard() {
+char get_pressed_character() {
     if (!(inb(0x64) & 1)) {
         return;
     }
@@ -30,6 +30,15 @@ void process_keyboard() {
     uint8_t scancode = inb(0x60);
 
     char c = get_character(scancode);
+    if (!c) {
+        return;
+    }
+
+    return c;
+}
+
+void process_keyboard() {
+    char c = get_pressed_character();
     if (!c) {
         return;
     }
