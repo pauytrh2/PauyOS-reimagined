@@ -4,6 +4,7 @@
 #include "print.h"
 #include "utils/strutils.h"
 #include "desktop.h"
+#include "screensaver.h"
 
 const char *PROMPT = "> ";
 
@@ -26,6 +27,8 @@ void process_command(const char* input) {
         init_desktop();
     } else if (strcmp(input, "exit") == 0) {
         outw(0x604, 0x2000);
+    } else if (strcmp(input, "sc") == 0) {
+        start_screensaver();
     } else if (strcmp(input, "") == 0) {
         // do nothing
     } else {
