@@ -2,7 +2,7 @@
 
 #include "shell.h"
 #include "print.h"
-#include "utils.h"
+#include "utils/strutils.h"
 #include "desktop.h"
 
 const char *PROMPT = "> ";
