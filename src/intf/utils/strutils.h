@@ -1,4 +1,4 @@
-// utils/strutils.h
+// strutils.h
 
 #pragma once
 
