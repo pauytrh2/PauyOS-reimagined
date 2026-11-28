@@ -12,7 +12,6 @@
 - [ ] Networking
 
 ### In Progress
-- [ ] Proper logging system
 - [ ] DE
   - [ ] Basic graphics
 
@@ -22,3 +21,4 @@
 - [x] Keyboard Input
 - [x] Basic shell
 - [x] Screensaver command
+- [x] Proper logging system
