@@ -3,7 +3,6 @@
 #include "shell.h"
 #include "print.h"
 #include "utils/strutils.h"
-#include "desktop.h"
 #include "screensaver.h"
 
 const char* PROMPT = "> ";
