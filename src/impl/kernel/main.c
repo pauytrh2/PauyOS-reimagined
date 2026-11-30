@@ -4,12 +4,15 @@
 #include "keyboard.h"
 #include "shell.h"
 #include "utils/kutils.h"
+#include "memory/alloc.h"
 
 void kernel_main() {
     clear_screen();
     kreport("kernel_main()", START);
     disable_cursor();
     kreport("BIOS cursor", PAUSE);
+    meminit();
+    kreport("Memory", START);
     kreport("Kernel shell\n", START);
 
     klog("Welcome to PauyOS Reimagined!\n"
