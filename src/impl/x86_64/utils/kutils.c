@@ -8,6 +8,7 @@ void kpanic(char* err) {
     print_str("\nKernel panic!\n");
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
     print_str(err);
+    for (;;) __asm__ volatile("cli; hlt");
 }
 
 void kreport(char* name, int status) {
