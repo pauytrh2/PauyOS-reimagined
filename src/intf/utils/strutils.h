@@ -2,8 +2,8 @@
 
 #pragma once
 
-int strcmp();
+int strcmp(const char* s1, const char* s2);
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wincompatible-library-redeclaration"
-int strlen();
+int strlen(const char* s);
 #pragma clang diagnostic pop
