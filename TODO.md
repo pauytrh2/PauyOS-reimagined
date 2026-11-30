@@ -7,13 +7,15 @@
 - [ ] Brand images (logo etc.)
 - [ ] Mouse input
 - [ ] Pretty boot sequence
-- [ ] Memory manager
 - [ ] User space
 - [ ] Networking
 
 ### In Progress
 - [ ] DE
-  - [ ] Basic graphics
+  - [ ] Basic graphics (VesaGFX?)
+- [x] Memory manager
+  - [ ] Add functions: memcmp and dynamic realloc
+- [ ] Turn print into printf
 
 ### Done
 - [x] Boot
