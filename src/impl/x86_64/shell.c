@@ -6,7 +6,7 @@
 #include "desktop.h"
 #include "screensaver.h"
 
-const char *PROMPT = "> ";
+const char* PROMPT = "> ";
 
 void print_prompt_command() {
     print_set_color(PRINT_COLOR_LIGHT_GREEN, PRINT_COLOR_BLACK);
