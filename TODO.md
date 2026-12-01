@@ -15,7 +15,6 @@
   - [ ] Basic graphics (VesaGFX?)
 - [x] Memory manager
   - [ ] Add functions: memcmp and dynamic realloc
-- [x] Turn print into printf
 
 ### Done
 - [x] Boot
@@ -24,3 +23,4 @@
 - [x] Basic shell
 - [x] Screensaver command
 - [x] Proper logging system
+- [x] Turn print into printf
