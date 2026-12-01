@@ -23,4 +23,3 @@
 - [x] Basic shell
 - [x] Screensaver command
 - [x] Proper logging system
-- [x] Turn print into printf
