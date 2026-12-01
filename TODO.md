@@ -15,7 +15,7 @@
   - [ ] Basic graphics (VesaGFX?)
 - [x] Memory manager
   - [ ] Add functions: memcmp and dynamic realloc
-- [ ] Turn print into printf
+- [x] Turn print into printf
 
 ### Done
 - [x] Boot
