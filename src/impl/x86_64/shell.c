@@ -9,17 +9,19 @@ const char* PROMPT = "> ";
 
 void print_prompt_command() {
     print_set_color(PRINT_COLOR_LIGHT_GREEN, PRINT_COLOR_BLACK);
-    print_str(PROMPT);
+    printf(PROMPT);
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
 }
 
 void process_command(const char* input) {
     if (strcmp(input, "help") == 0) {
-        print_str("Available commands:\n");
-        print_str("help - Show this message\n");
-        print_str("clear - Clear the screen\n");
-        print_str("sc - Activate a screensaver\n");
-        print_str("exit - Exit the kernel shell\n");
+        printf(
+                "Available commands:\n"
+                "help - Show this message\n"
+                "clear - Clear the screen\n"
+                "sc - Activate a screensaver\n"
+                "exit - Exit the kernel shell\n"
+        );
     } else if (strcmp(input, "clear") == 0) {
         clear_screen();
     } else if (strcmp(input, "exit") == 0) {
@@ -29,6 +31,6 @@ void process_command(const char* input) {
     } else if (strcmp(input, "") == 0) {
         // do nothing
     } else {
-        print_str("Unknown command. Type 'help' to see all commands.\n");
+        printf("Unknown command. Type 'help' to see all commands.\n");
     }
 }

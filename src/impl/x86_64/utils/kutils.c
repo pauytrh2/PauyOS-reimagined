@@ -5,9 +5,9 @@
 
 void kpanic(char* err) {
     print_set_color(PRINT_COLOR_LIGHT_RED, PRINT_COLOR_BLACK);
-    print_str("\nKernel panic!\n");
+    printf("\nKernel panic!\n");
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
-    print_str(err);
+    printf(err);
     for (;;) __asm__ volatile("cli; hlt");
 }
 
@@ -18,32 +18,30 @@ void kreport(char* name, int status) {
     }
 
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
-    print_str("[ ");
+    printf("[ ");
 
     switch (status) {
         case START:
             print_set_color(PRINT_COLOR_GREEN, PRINT_COLOR_BLACK);
-            print_str("START");
+            printf("START");
             break;
         case STOP:
             print_set_color(PRINT_COLOR_YELLOW, PRINT_COLOR_BLACK);
-            print_str("STOP");
+            printf("STOP");
             break;
         case PAUSE:
             print_set_color(PRINT_COLOR_CYAN, PRINT_COLOR_BLACK);
-            print_str("PAUSE");
+            printf("PAUSE");
             break;
     }
 
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
-    print_str(" ] ");
-    print_str(name);
-    print_str("\n");
+    printf(" ] %s\n", name);
 }
 
 void klog(char* str, int print_color) {
     print_set_color(print_color, PRINT_COLOR_BLACK);
-    print_str("Kernel: ");
+    printf("Kernel: ");
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
-    print_str(str);
+    printf(str);
 }

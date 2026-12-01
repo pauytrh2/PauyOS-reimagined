@@ -59,11 +59,11 @@ void process_character(char c) {
         if (input_index > 0) {
             input_index--;
             input_buffer[input_index] = '\0';
-            print_str("\b");
+            printf("\b");
         }
     } else if (c == '\n') {
         input_buffer[input_index] = '\0';
-        print_str("\n");
+        printf("\n");
         process_command(input_buffer);
         input_index = 0;
         print_prompt_command();
@@ -71,7 +71,7 @@ void process_character(char c) {
         if (input_index < INPUT_BUFFER_SIZE - 1) {
             input_buffer[input_index++] = c;
             char str[2] = {c, '\0'};
-            print_str(str);
+            printf(str);
         }
     }
 }

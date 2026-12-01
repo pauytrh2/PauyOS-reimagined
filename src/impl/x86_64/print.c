@@ -89,18 +89,6 @@ void print_char(char character) {
     col++;
 }
 
-void print_str(const char* string) {
-    for (size_t i = 0; 1; i++) {
-        char character = (uint8_t) string[i];
-
-        if (character == '\0') {
-            return;
-        }
-
-        print_char(character);
-    }
-}
-
 static int u_to_dec(char *buf, uint64_t v) {
     char t[24]; int i = 0;
     if (!v) { buf[0] = '0'; return 1; }

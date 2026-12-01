@@ -81,7 +81,7 @@ void start_screensaver() {
     clear_screen();
     print_set_color(PRINT_COLOR_LIGHT_BLUE, PRINT_COLOR_BLACK);
 
-    print_str(ascii_art[next_art % (sizeof(ascii_art) / sizeof(ascii_art[0]))]);
+    printf(ascii_art[next_art % (sizeof(ascii_art) / sizeof(ascii_art[0]))]);
     next_art += 1;
 
     while (is_using_screensaver) {

@@ -26,7 +26,6 @@ enum {
 
 void clear_screen();
 void clear_character(int location);
-void print_str(const char* string);
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wincompatible-library-redeclaration"
 void printf(const char* f, ...);
