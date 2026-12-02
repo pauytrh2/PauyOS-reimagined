@@ -24,14 +24,14 @@ static const char scancode_to_ascii[] = {
 
 char get_pressed_character() {
     if (!(inb(0x64) & 1)) {
-        return;
+        return 0;
     }
 
     uint8_t scancode = inb(0x60);
 
     char c = get_character(scancode);
     if (!c) {
-        return;
+        return 0;
     }
 
     return c;
