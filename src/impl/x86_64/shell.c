@@ -4,6 +4,7 @@
 #include "print.h"
 #include "utils/strutils.h"
 #include "screensaver.h"
+#include "utils/kutils.h"
 
 const char* PROMPT = "> ";
 
@@ -20,6 +21,7 @@ void process_command(const char* input) {
                 "help - Show this message\n"
                 "clear - Clear the screen\n"
                 "sc - Activate a screensaver\n"
+                "fetch - Fetch current statistics\n"
                 "exit - Exit the kernel shell\n"
         );
     } else if (strcmp(input, "clear") == 0) {
@@ -28,6 +30,24 @@ void process_command(const char* input) {
         outw(0x604, 0x2000);
     } else if (strcmp(input, "sc") == 0) {
         start_screensaver();
+    } else if (strcmp(input, "fetch") == 0) {
+        printf("\n .S_sSSs    \n");
+        printf(".SS~YS%%b   \n");
+        printf("S%S   `S%b  \n");
+        printf("S%S    S%S  \n");
+        printf("S%S    d*S  "); print_set_color(PRINT_COLOR_LIGHT_RED, PRINT_COLOR_BLACK); printf("PauyOS Reimagined\n"); print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
+        printf("S&S   .S*S  "); printf("-----------------\n");
+        printf("S&S_sdSSS   "); printf("OS: "); print_set_color(PRINT_COLOR_LIGHT_BLUE, PRINT_COLOR_BLACK);
+        printf("%s\n", KNAME); print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
+        printf("S&S~YSSY    "); printf("Kernel Version: "); print_set_color(PRINT_COLOR_LIGHT_BLUE, PRINT_COLOR_BLACK);
+        printf("%s\n", KVERSION); print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
+        printf("S*S         "); printf("Purpose: "); print_set_color(PRINT_COLOR_LIGHT_BLUE, PRINT_COLOR_BLACK);
+        printf("Pass Butter\n"); print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
+        printf("S*S         \n");
+        printf("S*S         \n");
+        printf("S*S         \n");
+        printf("SP          \n");
+        printf("Y           \n\n");
     } else if (strcmp(input, "") == 0) {
         // do nothing
     } else {

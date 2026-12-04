@@ -2,6 +2,9 @@
 
 #pragma once
 
+#define KNAME "PauyOS"
+#define KVERSION "1.0.0-alpha.3"
+
 enum {
     START = 0,
     STOP = 1,
