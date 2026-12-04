@@ -10,4 +10,3 @@ static inline void outw(uint16_t port, uint16_t val) {
 
 void process_command(const char* input);
 void print_prompt_command();
-void clear_screen();
