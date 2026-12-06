@@ -5,6 +5,7 @@
 #include "utils/strutils.h"
 #include "screensaver.h"
 #include "utils/kutils.h"
+#include "utils/asm.h"
 
 const char* PROMPT = "> ";
 
@@ -22,12 +23,17 @@ void process_command(const char* input) {
                 "clear - Clear the screen\n"
                 "sc - Activate a screensaver\n"
                 "fetch - Fetch current statistics\n"
+                "restart - Restart the kernel shell\n"
                 "exit - Exit the kernel shell\n"
         );
     } else if (strcmp(input, "clear") == 0) {
         clear_screen();
     } else if (strcmp(input, "exit") == 0) {
         outw(0x604, 0x2000);
+        hlt();
+    } else if (strcmp(input, "restart") == 0) {
+        outb(0x64, 0xFE);
+        hlt();
     } else if (strcmp(input, "sc") == 0) {
         start_screensaver();
     } else if (strcmp(input, "fetch") == 0) {

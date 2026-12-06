@@ -3,6 +3,7 @@
 #include "keyboard.h"
 #include "print.h"
 #include "shell.h"
+#include "utils/asm.h"
 #include <stdint.h>
 
 #define INPUT_BUFFER_SIZE 128

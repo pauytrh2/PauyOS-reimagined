@@ -2,13 +2,14 @@
 
 #include "utils/kutils.h"
 #include "print.h"
+#include "utils/asm.h"
 
 void kpanic(char* err) {
     print_set_color(PRINT_COLOR_LIGHT_RED, PRINT_COLOR_BLACK);
     printf("\nKernel panic!\n");
     print_set_color(PRINT_COLOR_WHITE, PRINT_COLOR_BLACK);
     printf(err);
-    for (;;) __asm__ volatile("cli; hlt");
+    hlt();
 }
 
 void kreport(char* name, int status) {
