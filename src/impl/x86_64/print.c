@@ -6,36 +6,21 @@
 const static size_t NUM_COLS = 80;
 const static size_t NUM_ROWS = 25;
 
-struct Char {
-    uint8_t character;
-    uint8_t color;
-};
-
 struct Char* buffer = (struct Char*) 0xb8000;
 
 size_t col = 0;
 size_t row = 0;
-uint8_t color = PRINT_COLOR_WHITE | PRINT_COLOR_BLACK << 4;
+uint8_t color = default_color;
 
 int get_cords(int x, int y) {
     return y + NUM_COLS * x;
 }
 
 void clear_character(int location) {
-    struct Char empty = (struct Char) {
-            .character =  ' ',
-            .color =  color,
-    };
-
     buffer[location] = empty;
 }
 
 void clear_row(size_t row) {
-    struct Char empty = (struct Char) {
-        .character =  ' ',
-        .color =  color,
-    };
-
     for (size_t col = 0; col < NUM_COLS; col++) {
         clear_character(get_cords(row, col));
     }
@@ -61,6 +46,7 @@ void print_newline() {
         for (size_t col = 0; col < NUM_COLS; col++) {
             struct Char character = buffer[get_cords(row, col)];
             buffer[get_cords(row - 1, col)] = character;
+            buffer[get_cords(row, col)] = empty;
         }
     }
 

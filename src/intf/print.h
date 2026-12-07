@@ -24,6 +24,18 @@ enum {
 	PRINT_COLOR_WHITE = 15,
 };
 
+const uint8_t default_color = PRINT_COLOR_WHITE | PRINT_COLOR_BLACK << 4;
+
+struct Char {
+    uint8_t character;
+    uint8_t color;
+};
+
+struct Char empty = (struct Char) {
+        .character =  ' ',
+        .color =  default_color,
+};
+
 void clear_screen();
 void clear_character(int location);
 #pragma clang diagnostic push
