@@ -30,12 +30,7 @@ char get_pressed_character() {
 
     uint8_t scancode = inb(0x60);
 
-    char c = get_character(scancode);
-    if (!c) {
-        return 0;
-    }
-
-    return c;
+    return get_character(scancode);
 }
 
 void process_keyboard() {
